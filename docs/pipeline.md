@@ -1,37 +1,6 @@
-# Pruebas y pipeline
+# Pipeline
 
-## Pruebas
-
-| Tipo | Dónde | Comando |
-|---|---|---|
-| Unitarias | `*.spec.ts` junto al código | `npm test` |
-| Integración | `test/*.e2e-spec.ts`, contra PostgreSQL con seed | `npm run test:e2e` |
-| Mutación | `stryker.config.json` | `npm run test:mutation` |
-| Carga | `scripts/carga-guardado.mjs` | [rendimiento.md](rendimiento.md) |
-
-| Prueba de integración | Cubre |
-|---|---|
-| `auth-session` | Sesión, rotación, pestañas y límites |
-| `security-routes` | Todas las rutas cerradas, toma de cuentas, pérdida inmediata de acceso |
-| `project-access` | Proyectos, superadministradores y visualizadores |
-| `organisation-management`, `user-management` | Proyectos y usuarios |
-| `assessment-profiles` | Organizaciones evaluadas |
-| `organizational-tool-flow`, `capacity-risk-flow` | Flujo completo de las herramientas |
-| `measures-and-exports` | Medidas, PowerPoint y Excel |
-| `admin-config` | Estructura y parámetros |
-| `assessment-analytics` | Analítica |
-
-Cobertura mínima: 44 % sentencias, 40 % ramas y funciones, 45 % líneas. Solo puede subir.
-
-Mutación: cambia el código a propósito y mide si alguna prueba lo nota.
-
-| Módulo | Mínimo |
-|---|---|
-| `puntaje` | 70 % |
-| `acceso` | 90 % |
-| `ia` | 65 % |
-
-## Pipeline
+Las pruebas, sus resultados y el catálogo de cada caso están en [pruebas](pruebas/index.md).
 
 ```mermaid
 flowchart LR

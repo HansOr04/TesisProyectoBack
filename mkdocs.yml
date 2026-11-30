@@ -87,12 +87,18 @@ nav:
       - Inteligencia artificial: base-de-datos/inteligencia-artificial.md
       - Migraciones y consultas: base-de-datos/migraciones.md
   - API: api.md
+  - Pruebas:
+      - pruebas/index.md
+      - Servidor, unitarias: pruebas/servidor-unitarias.md
+      - Servidor, integración: pruebas/servidor-integracion.md
+      - Web: pruebas/web.md
+      - No funcionales: pruebas/no-funcionales.md
   - Expandir:
       - Servidor: como-expandir.md
       - Web: web/como-expandir.md
   - Operación:
       - Manual técnico: manual-tecnico.md
-      - Pruebas y pipeline: pruebas-y-pipeline.md
+      - Pipeline: pipeline.md
       - Entornos y secretos: entornos-y-secretos.md
       - Monitoreo: monitoreo.md
       - Respaldos: respaldos.md
