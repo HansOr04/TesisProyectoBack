@@ -6,7 +6,7 @@ Archivo: `assessment-core/domain/scoring.engine.ts`.
 
 | Regla | Fórmula |
 |---|---|
-| Nota de un KPI | Entero de 1 a 10, con observación obligatoria |
+| Nota de un KPI | Entero de 1 a 10, con observación obligatoria. En la web, cambiar una nota ya puesta vacía la observación para escribirla de nuevo |
 | Promedio de sección | Σ(peso KPI × nota) ÷ Σ(peso KPI), con dos decimales |
 | Puntaje global | Σ(peso sección × promedio) ÷ Σ(peso sección), con dos decimales |
 | KPI crítico | Nota ≤ 5, o marcado a mano |
