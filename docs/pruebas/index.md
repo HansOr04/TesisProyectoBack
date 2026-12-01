@@ -1,16 +1,16 @@
 # Pruebas
 
-Cómo se prueba la plataforma y qué resultado dio cada prueba. Corrida del 30 de noviembre de 2026
+Cómo se prueba la plataforma y qué resultado dio cada prueba. Corrida del 1 de diciembre de 2026
 sobre `develop`, igual a la versión publicada.
 
 ## Resumen
 
 | Conjunto | Herramienta | Archivos | Casos | Aprobados | Fallidos |
 |---|---|---|---|---|---|
-| [Servidor, unitarias](servidor-unitarias.md) | Jest | 19 | 237 | 237 | 0 |
+| [Servidor, unitarias](servidor-unitarias.md) | Jest | 20 | 253 | 253 | 0 |
 | [Servidor, integración](servidor-integracion.md) | Jest, Supertest y PostgreSQL | 11 | 71 | 71 | 0 |
-| [Web](web.md) | Vitest y Testing Library | 13 | 50 | 50 | 0 |
-| **Total** | | **43** | **358** | **358** | **0** |
+| [Web](web.md) | Vitest y Testing Library | 15 | 61 | 61 | 0 |
+| **Total** | | **46** | **385** | **385** | **0** |
 
 Ningún caso se omitió. Algunas pruebas se repiten con varios datos (por ejemplo,
 cada nota del 1 al 10), por eso el catálogo tiene menos filas que casos ejecutados.
@@ -68,10 +68,10 @@ recorren además controladores, guardas y repositorios, que aquí no se cuentan.
 
 | Servidor | % |
 |---|---|
-| Líneas | 45.79 % |
-| Sentencias | 45.31 % |
-| Funciones | 42.14 % |
-| Ramas | 41.58 % |
+| Líneas | 47.54 % |
+| Sentencias | 47.10 % |
+| Funciones | 45.47 % |
+| Ramas | 43.68 % |
 
 Mínimos que exige el pipeline: 45 % líneas, 44 % sentencias, 40 % funciones y ramas.
 
@@ -79,11 +79,11 @@ Mínimos que exige el pipeline: 45 % líneas, 44 % sentencias, 40 % funciones y 
 |---|---|
 | `assessment-ai` | 90.1 % |
 | `assessment-session` | 82.0 % |
+| `evaluation-tool` | 64.7 % |
 | `shared` | 62.5 % |
-| `evaluation-tool` | 58.1 % |
 | `capacity-tool` | 56.4 % |
 | `organizational-tool` | 56.4 % |
-| `risk-tool` | 52.8 % |
+| `risk-tool` | 54.9 % |
 | `assessment-core` | 50.5 % |
 | `assessment-analytics` | 22.4 % |
 | `audit` | 11.5 % |
@@ -92,7 +92,7 @@ Mínimos que exige el pipeline: 45 % líneas, 44 % sentencias, 40 % funciones y 
 `identity` y `audit` se prueban sobre todo con integración (sesión, usuarios,
 proyectos y la revisión de todas las rutas), que esta cifra no cuenta.
 
-En la web la cobertura es de 7,7 % de líneas: tienen pruebas la lógica (cálculos,
+En la web la cobertura es de 9,1 % de líneas: tienen pruebas la lógica (cálculos,
 cola sin conexión, sesión, fechas) y los componentes de calificación, no las
 páginas. Las páginas se revisan con las pruebas de sistema y el taller piloto.
 
