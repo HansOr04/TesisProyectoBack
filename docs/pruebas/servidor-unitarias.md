@@ -1,6 +1,6 @@
 # Servidor: pruebas unitarias
 
-Cada pieza por separado, con la base y la red simuladas. Están junto al código (`*.spec.ts`). Corrida del 30 de noviembre de 2026.
+Cada pieza por separado, con la base y la red simuladas. Están junto al código (`*.spec.ts`). Corrida del 1 de diciembre de 2026.
 
 ## Por archivo
 
@@ -20,6 +20,7 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 | [`assessment-session.gateway.spec.ts`](#assessment-session-gateway-spec-ts) | Tiempo real | HU-41 | 14 | ✅ 14/14 |
 | [`capacity-tool.service.spec.ts`](#capacity-tool-service-spec-ts) | Herramienta de Capacidades | HU-36 | 3 | ✅ 3/3 |
 | [`indicator-measure-tool.service.spec.ts`](#indicator-measure-tool-service-spec-ts) | Herramientas por KPI: estructura, calificación, cierre, medidas, IA y reporte | HU-29 a HU-35, HU-43 | 35 | ✅ 35/35 |
+| [`organisations-overview.spec.ts`](#organisations-overview-spec-ts) | Críticos del panel general de las tres herramientas | HU-28 | 16 | ✅ 16/16 |
 | [`evaluation-tool-ai.types.spec.ts`](#evaluation-tool-ai-types-spec-ts) | Lectura de las respuestas de la IA | HU-39 | 23 | ✅ 23/23 |
 | [`risk-tool-ai.service.spec.ts`](#risk-tool-ai-service-spec-ts) | IA de Riesgos | HU-39 | 19 | ✅ 19/19 |
 | [`risk-tool.service.spec.ts`](#risk-tool-service-spec-ts) | Herramienta de Riesgos | HU-37, HU-38, HU-40 | 32 | ✅ 32/32 |
@@ -264,35 +265,51 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 | S137 | still returns a valid pptx buffer when the AI insights call fails | ✅ |
 | S138 | decorates every HTTP route with @RequireAssessmentPermission | ✅ |
 
+### organisations-overview.spec.ts {#organisations-overview-spec-ts}
+
+`src/modules/evaluation-tool/application/organisations-overview.spec.ts` · Críticos del panel general de las tres herramientas · HU-28
+
+| # | Caso | Resultado |
+|---|---|---|
+| S139 | Organizativa y Capacidades: cuenta secciones críticas, no los KPI críticos que contienen | ✅ |
+| S140 | Organizativa y Capacidades: no cuenta una sección con algún KPI crítico y buen promedio | ✅ |
+| S141 | Organizativa y Capacidades: no cuenta las secciones sin calificar ni las organizaciones sin evaluación | ✅ |
+| S142 | Organizativa y Capacidades: usa los puntajes guardados de una evaluación completada | ✅ |
+| S143 | Organizativa y Capacidades: en una asociación consolidada cuenta las secciones de la fila, no las suma por miembro | ✅ |
+| S144 | Organizativa y Capacidades: no marca crítica una sección consolidada que ningún miembro calificó | ✅ |
+| S145 | Organizativa y Capacidades: devuelve 0 cuando no hay organizaciones | ✅ |
+| S146 | Riesgos: cuenta los riesgos no despreciables sin medida | ✅ |
+| S147 | Riesgos: en una asociación consolidada suma los riesgos de sus miembros | ✅ |
+
 ### evaluation-tool-ai.types.spec.ts {#evaluation-tool-ai-types-spec-ts}
 
 `src/modules/evaluation-tool/domain/evaluation-tool-ai.types.spec.ts` · Lectura de las respuestas de la IA · HU-39
 
 | # | Caso | Resultado |
 |---|---|---|
-| S139 | parses a valid JSON array of suggestions | ✅ |
-| S140 | tolerates surrounding prose around the JSON array | ✅ |
-| S141 | drops suggestions whose indicatorId was not in the requested list (hallucinated KPI) | ✅ |
-| S142 | drops malformed entries missing required fields | ✅ |
-| S143 | throws BadGatewayException when the response has no JSON array at all | ✅ |
-| S144 | throws BadGatewayException when the JSON is malformed | ✅ |
-| S145 | parses a valid JSON array of findings | ✅ |
-| S146 | tolerates surrounding prose around the JSON array | ✅ |
-| S147 | drops findings referencing an indicatorId outside the requested list (hallucinated KPI) | ✅ |
-| S148 | drops malformed entries missing required fields | ✅ |
-| S149 | accepts an empty array when there are no findings | ✅ |
-| S150 | throws BadGatewayException when the response has no JSON array at all | ✅ |
-| S151 | throws BadGatewayException when the JSON is malformed | ✅ |
-| S152 | parses a valid JSON object with all three fields | ✅ |
-| S153 | parses general and per-section strengths and gaps, capped and validated | ✅ |
-| S154 | tolerates surrounding prose around the JSON object | ✅ |
-| S155 | drops sectionAnalysis keys referencing a section number outside the requested list (hallucinated dimension) | ✅ |
-| S156 | defaults missing or malformed fields to empty arrays/object instead of throwing | ✅ |
-| S157 | throws BadGatewayException when the response has no JSON object at all | ✅ |
-| S158 | throws BadGatewayException when the JSON is malformed | ✅ |
-| S159 | keeps up to four non-empty points per quadrant | ✅ |
-| S160 | tolerates a stray closing brace after the object | ✅ |
-| S161 | rejects an empty SWOT | ✅ |
+| S148 | parses a valid JSON array of suggestions | ✅ |
+| S149 | tolerates surrounding prose around the JSON array | ✅ |
+| S150 | drops suggestions whose indicatorId was not in the requested list (hallucinated KPI) | ✅ |
+| S151 | drops malformed entries missing required fields | ✅ |
+| S152 | throws BadGatewayException when the response has no JSON array at all | ✅ |
+| S153 | throws BadGatewayException when the JSON is malformed | ✅ |
+| S154 | parses a valid JSON array of findings | ✅ |
+| S155 | tolerates surrounding prose around the JSON array | ✅ |
+| S156 | drops findings referencing an indicatorId outside the requested list (hallucinated KPI) | ✅ |
+| S157 | drops malformed entries missing required fields | ✅ |
+| S158 | accepts an empty array when there are no findings | ✅ |
+| S159 | throws BadGatewayException when the response has no JSON array at all | ✅ |
+| S160 | throws BadGatewayException when the JSON is malformed | ✅ |
+| S161 | parses a valid JSON object with all three fields | ✅ |
+| S162 | parses general and per-section strengths and gaps, capped and validated | ✅ |
+| S163 | tolerates surrounding prose around the JSON object | ✅ |
+| S164 | drops sectionAnalysis keys referencing a section number outside the requested list (hallucinated dimension) | ✅ |
+| S165 | defaults missing or malformed fields to empty arrays/object instead of throwing | ✅ |
+| S166 | throws BadGatewayException when the response has no JSON object at all | ✅ |
+| S167 | throws BadGatewayException when the JSON is malformed | ✅ |
+| S168 | keeps up to four non-empty points per quadrant | ✅ |
+| S169 | tolerates a stray closing brace after the object | ✅ |
+| S170 | rejects an empty SWOT | ✅ |
 
 ### risk-tool-ai.service.spec.ts {#risk-tool-ai-service-spec-ts}
 
@@ -300,25 +317,25 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 
 | # | Caso | Resultado |
 |---|---|---|
-| S162 | parses a valid JSON array of suggestions | ✅ |
-| S163 | tolerates surrounding prose around the JSON array | ✅ |
-| S164 | drops suggestions whose indicatorId was not in the requested list (hallucinated KPI) | ✅ |
-| S165 | drops malformed entries missing required fields | ✅ |
-| S166 | throws BadGatewayException when the response has no JSON array at all | ✅ |
-| S167 | throws BadGatewayException when the JSON is malformed | ✅ |
-| S168 | parses a valid JSON array of findings | ✅ |
-| S169 | tolerates surrounding prose around the JSON array | ✅ |
-| S170 | drops findings referencing an indicatorId outside the requested list (hallucinated KPI) | ✅ |
-| S171 | drops malformed entries missing required fields | ✅ |
-| S172 | accepts an empty array when there are no findings | ✅ |
-| S173 | throws BadGatewayException when the response has no JSON array at all | ✅ |
-| S174 | throws BadGatewayException when the JSON is malformed | ✅ |
-| S175 | parses a valid JSON object with all three fields | ✅ |
-| S176 | tolerates surrounding prose around the JSON object | ✅ |
-| S177 | drops sectionAnalysis keys referencing a principle number outside the requested list (hallucinated principle) | ✅ |
-| S178 | defaults missing or malformed fields to empty arrays/object instead of throwing | ✅ |
-| S179 | throws BadGatewayException when the response has no JSON object at all | ✅ |
-| S180 | throws BadGatewayException when the JSON is malformed | ✅ |
+| S171 | parses a valid JSON array of suggestions | ✅ |
+| S172 | tolerates surrounding prose around the JSON array | ✅ |
+| S173 | drops suggestions whose indicatorId was not in the requested list (hallucinated KPI) | ✅ |
+| S174 | drops malformed entries missing required fields | ✅ |
+| S175 | throws BadGatewayException when the response has no JSON array at all | ✅ |
+| S176 | throws BadGatewayException when the JSON is malformed | ✅ |
+| S177 | parses a valid JSON array of findings | ✅ |
+| S178 | tolerates surrounding prose around the JSON array | ✅ |
+| S179 | drops findings referencing an indicatorId outside the requested list (hallucinated KPI) | ✅ |
+| S180 | drops malformed entries missing required fields | ✅ |
+| S181 | accepts an empty array when there are no findings | ✅ |
+| S182 | throws BadGatewayException when the response has no JSON array at all | ✅ |
+| S183 | throws BadGatewayException when the JSON is malformed | ✅ |
+| S184 | parses a valid JSON object with all three fields | ✅ |
+| S185 | tolerates surrounding prose around the JSON object | ✅ |
+| S186 | drops sectionAnalysis keys referencing a principle number outside the requested list (hallucinated principle) | ✅ |
+| S187 | defaults missing or malformed fields to empty arrays/object instead of throwing | ✅ |
+| S188 | throws BadGatewayException when the response has no JSON object at all | ✅ |
+| S189 | throws BadGatewayException when the JSON is malformed | ✅ |
 
 ### risk-tool.service.spec.ts {#risk-tool-service-spec-ts}
 
@@ -326,33 +343,33 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 
 | # | Caso | Resultado |
 |---|---|---|
-| S181 | accepts a valid response with score, observation and riskDescription | ✅ |
-| S182 | accepts riskType as optional | ✅ |
-| S183 | rejects score=%p | ✅ |
-| S184 | rejects an empty riskDescription | ✅ |
-| S185 | rejects an empty responses array | ✅ |
-| S186 | classifies risk as %s for score=%p at the exact EC threshold (5) | ✅ |
-| S187 | falls back to the template riskThreshold when the country has no config override | ✅ |
-| S188 | upserts both the response and the risk with description/riskType/identifiedBy | ✅ |
-| S189 | rejects responses for an indicator outside the evaluation template | ✅ |
-| S190 | computes the weighted average per section and the global score (same math as Organizational) | ✅ |
-| S191 | rejects with 422 when active KPI are missing a response | ✅ |
-| S192 | persists the score snapshot and marks the evaluation COMPLETED when all active KPI are answered | ✅ |
-| S193 | rejects creating a measure on a NEGLIGIBLE risk with 422 | ✅ |
-| S194 | creates a measure on a NON_NEGLIGIBLE risk, computing endDate and logging audit | ✅ |
-| S195 | derives status=%s for progressPct=%s | ✅ |
-| S196 | returns measures ordered by startWeek, mapped to the Gantt payload | ✅ |
-| S197 | improveObservation reads the indicator from the template and delegates to the AI service | ✅ |
-| S198 | improveObservation throws NotFoundException for an indicator not in this evaluation template | ✅ |
-| S199 | suggestMeasuresForPrinciple only sends NON_NEGLIGIBLE risks without a measure from the requested principle | ✅ |
-| S200 | suggestMeasuresForPrinciple throws NotFoundException for an unknown principle number | ✅ |
-| S201 | suggestMeasuresForEvaluation calls the AI once per principle with pending risks, skips principles with none, and returns results sorted by priority | ✅ |
-| S202 | suggestMeasuresForEvaluation makes no AI call when there are no risks without a measure | ✅ |
-| S203 | suggestMeasuresForEvaluation orders by impactScore (weight × brecha bajo el umbral), not by score alone | ✅ |
-| S204 | detectInconsistencies sends all answered KPI and resolves code/name for each finding | ✅ |
-| S205 | generateExecutiveNarrative builds a lightweight context (no full observations) and forwards the tone | ✅ |
-| S206 | returns a non-empty pptx buffer with the expected filename and content type | ✅ |
-| S207 | still returns a valid pptx buffer when the AI insights call fails | ✅ |
+| S190 | accepts a valid response with score, observation and riskDescription | ✅ |
+| S191 | accepts riskType as optional | ✅ |
+| S192 | rejects score=%p | ✅ |
+| S193 | rejects an empty riskDescription | ✅ |
+| S194 | rejects an empty responses array | ✅ |
+| S195 | classifies risk as %s for score=%p at the exact EC threshold (5) | ✅ |
+| S196 | falls back to the template riskThreshold when the country has no config override | ✅ |
+| S197 | upserts both the response and the risk with description/riskType/identifiedBy | ✅ |
+| S198 | rejects responses for an indicator outside the evaluation template | ✅ |
+| S199 | computes the weighted average per section and the global score (same math as Organizational) | ✅ |
+| S200 | rejects with 422 when active KPI are missing a response | ✅ |
+| S201 | persists the score snapshot and marks the evaluation COMPLETED when all active KPI are answered | ✅ |
+| S202 | rejects creating a measure on a NEGLIGIBLE risk with 422 | ✅ |
+| S203 | creates a measure on a NON_NEGLIGIBLE risk, computing endDate and logging audit | ✅ |
+| S204 | derives status=%s for progressPct=%s | ✅ |
+| S205 | returns measures ordered by startWeek, mapped to the Gantt payload | ✅ |
+| S206 | improveObservation reads the indicator from the template and delegates to the AI service | ✅ |
+| S207 | improveObservation throws NotFoundException for an indicator not in this evaluation template | ✅ |
+| S208 | suggestMeasuresForPrinciple only sends NON_NEGLIGIBLE risks without a measure from the requested principle | ✅ |
+| S209 | suggestMeasuresForPrinciple throws NotFoundException for an unknown principle number | ✅ |
+| S210 | suggestMeasuresForEvaluation calls the AI once per principle with pending risks, skips principles with none, and returns results sorted by priority | ✅ |
+| S211 | suggestMeasuresForEvaluation makes no AI call when there are no risks without a measure | ✅ |
+| S212 | suggestMeasuresForEvaluation orders by impactScore (weight × brecha bajo el umbral), not by score alone | ✅ |
+| S213 | detectInconsistencies sends all answered KPI and resolves code/name for each finding | ✅ |
+| S214 | generateExecutiveNarrative builds a lightweight context (no full observations) and forwards the tone | ✅ |
+| S215 | returns a non-empty pptx buffer with the expected filename and content type | ✅ |
+| S216 | still returns a valid pptx buffer when the AI insights call fails | ✅ |
 
 ### server-error-monitor.service.spec.ts {#server-error-monitor-service-spec-ts}
 
@@ -360,8 +377,8 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 
 | # | Caso | Resultado |
 |---|---|---|
-| S208 | starts without errors | ✅ |
-| S209 | counts the errors of the last hour and forgets the older ones | ✅ |
+| S217 | starts without errors | ✅ |
+| S218 | counts the errors of the last hour and forgets the older ones | ✅ |
 
 ### export-limiter.spec.ts {#export-limiter-spec-ts}
 
@@ -369,5 +386,5 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 
 | # | Caso | Resultado |
 |---|---|---|
-| S210 | never runs more tasks than the configured concurrency | ✅ |
-| S211 | releases the slot when the task throws | ✅ |
+| S219 | never runs more tasks than the configured concurrency | ✅ |
+| S220 | releases the slot when the task throws | ✅ |
