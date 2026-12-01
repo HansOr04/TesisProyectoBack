@@ -59,6 +59,14 @@ Capacidades y Riesgos. Busca lo que necesites arriba, o entra por aquí.
 
     [Reglas de negocio](reglas-de-negocio.md)
 
+-   :material-check-decagram:{ .lg .middle } **Pruebas**
+
+    ---
+
+    329 casos con su resultado, cobertura, mutación, carga, seguridad y equivalencia.
+
+    [Pruebas](pruebas/index.md)
+
 -   :material-rocket-launch:{ .lg .middle } **Instalar y desplegar**
 
     ---
