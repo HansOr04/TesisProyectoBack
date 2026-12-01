@@ -13,7 +13,8 @@ El código no lleva comentarios: todo lo que hay que saber está aquí.
 | **Ampliar el sistema** | [como-expandir.md](como-expandir.md) |
 | Saber por qué algo está hecho así | [decisiones.md](decisiones.md) |
 | Buscar un archivo, clase o método | [referencia](referencia/index.md) |
-| Entender las pruebas y el pipeline | [pruebas-y-pipeline.md](pruebas-y-pipeline.md) |
+| Ver las pruebas y sus resultados | [pruebas/](pruebas/index.md) |
+| Entender el pipeline | [pipeline.md](pipeline.md) |
 | Operar la plataforma | [monitoreo.md](monitoreo.md), [respaldos.md](respaldos.md), [entornos-y-secretos.md](entornos-y-secretos.md), [lista-verificacion.md](lista-verificacion.md) |
 | Ver seguridad y rendimiento | [seguridad.md](seguridad.md), [rendimiento.md](rendimiento.md) |
 | Ponerla en marcha con la fundación | [puesta-en-marcha.md](puesta-en-marcha.md) |
