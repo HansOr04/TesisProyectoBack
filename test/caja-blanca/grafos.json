@@ -1,0 +1,1006 @@
+{
+  "CB-01": {
+    "desde": "function weightedAverage",
+    "nodos": {
+      "1": {
+        "texto": "Sumar los pesos",
+        "codigo": ["const totalWeight"]
+      },
+      "2": {
+        "texto": "¿Suma de pesos ≤ 0?",
+        "codigo": ["if (totalWeight"]
+      },
+      "3": {
+        "texto": "Devolver 0",
+        "codigo": ["return 0"]
+      },
+      "4": {
+        "texto": "Dividir y redondear a 2 decimales",
+        "codigo": ["const weightedSum", "return round2"]
+      },
+      "5": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "2-3", "2-4", "3-5", "4-5"],
+    "si": ["2-3"]
+  },
+  "CB-02": {
+    "desde": "classifyRisk(",
+    "nodos": {
+      "1": {
+        "texto": "¿Nota > umbral?",
+        "codigo": ["return score > threshold"]
+      },
+      "2": {
+        "texto": "Riesgo despreciable",
+        "codigo": ["'NEGLIGIBLE'"]
+      },
+      "3": {
+        "texto": "Crítico, riesgo no despreciable",
+        "codigo": ["'NON_NEGLIGIBLE'"]
+      },
+      "4": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-4", "3-4"],
+    "nota": "isCritical aplica la misma comparación con el umbral fijo 5.",
+    "si": ["1-2"]
+  },
+  "CB-03": {
+    "desde": "export function isValidContactPhone",
+    "nodos": {
+      "1": {
+        "texto": "¿Es texto?",
+        "codigo": ["if (typeof value"]
+      },
+      "2": {
+        "texto": "Inválido",
+        "codigo": ["return false"]
+      },
+      "3": {
+        "texto": "¿Cumple «+código número»?",
+        "codigo": ["if (!match)"]
+      },
+      "4": {
+        "texto": "Inválido",
+        "codigo": ["return false;\n  const ["]
+      },
+      "5": {
+        "texto": "¿País en la tabla?",
+        "codigo": ["return expected !== undefined"]
+      },
+      "6": {
+        "texto": "¿Longitud exacta del país?",
+        "codigo": ["nationalNumber.length === expected"]
+      },
+      "7": {
+        "texto": "¿8 dígitos o más?",
+        "codigo": ["nationalNumber.length >= OTHER_MIN"]
+      },
+      "8": {
+        "texto": "¿11 dígitos o menos?",
+        "codigo": ["nationalNumber.length <= OTHER_MAX"]
+      },
+      "9": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-9",
+      "3-4",
+      "3-5",
+      "4-9",
+      "5-6",
+      "5-7",
+      "6-9",
+      "7-8",
+      "7-9",
+      "8-9"
+    ],
+    "nota": "Los nodos 6 y 8 devuelven el resultado de su comparación; por eso tienen una sola salida.",
+    "si": ["1-3", "3-5", "5-6", "7-8"]
+  },
+  "CB-04": {
+    "desde": "export function measureStatusFor",
+    "nodos": {
+      "1": {
+        "texto": "¿Avance ≥ 100?",
+        "codigo": ["if (progressPct >= 100)"]
+      },
+      "2": {
+        "texto": "Terminada",
+        "codigo": ["return 'DONE'"]
+      },
+      "3": {
+        "texto": "¿Avance > 0?",
+        "codigo": ["if (progressPct > 0)"]
+      },
+      "4": {
+        "texto": "En curso",
+        "codigo": ["return 'IN_PROGRESS'"]
+      },
+      "5": {
+        "texto": "Pendiente",
+        "codigo": ["return 'PENDING'"]
+      },
+      "6": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-6", "3-4", "3-5", "4-6", "5-6"],
+    "si": ["1-2", "3-4"]
+  },
+  "CB-05": {
+    "desde": null,
+    "nodos": {
+      "1": {
+        "texto": "¿Nota entera?"
+      },
+      "2": {
+        "texto": "¿Nota ≥ 1?"
+      },
+      "3": {
+        "texto": "¿Nota ≤ 10?"
+      },
+      "4": {
+        "texto": "¿Hay observación?"
+      },
+      "5": {
+        "texto": "¿4000 caracteres o menos?"
+      },
+      "6": {
+        "texto": "Rechazar (400)"
+      },
+      "7": {
+        "texto": "Aceptar"
+      },
+      "8": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-6",
+      "2-3",
+      "2-6",
+      "3-4",
+      "3-6",
+      "4-5",
+      "4-6",
+      "5-6",
+      "5-7",
+      "6-8",
+      "7-8"
+    ],
+    "nota": "Son reglas declaradas, no instrucciones if: el camino muestra la primera que falla, aunque el validador informa todas.",
+    "si": ["1-2", "2-3", "3-4", "4-5", "5-7"]
+  },
+  "CB-06": {
+    "desde": "async upsertResponses",
+    "nodos": {
+      "1": {
+        "texto": "¿Existe la evaluación?",
+        "codigo": ["const evaluation = await"]
+      },
+      "2": {
+        "texto": "404"
+      },
+      "3": {
+        "texto": "¿Completada o archivada?",
+        "codigo": ["if (evaluation.status ==="]
+      },
+      "4": {
+        "texto": "409",
+        "codigo": ["throw new ConflictException"]
+      },
+      "5": {
+        "texto": "¿Quedan respuestas por revisar?"
+      },
+      "6": {
+        "texto": "¿KPI de esta plantilla?",
+        "codigo": ["if (!validIndicatorIds"]
+      },
+      "7": {
+        "texto": "400",
+        "codigo": ["throw new BadRequestException"]
+      },
+      "8": {
+        "texto": "Guardar las notas",
+        "codigo": ["await this.persistResponses"]
+      },
+      "9": {
+        "texto": "¿Era un borrador?",
+        "codigo": ["if (evaluation.status === 'DRAFT')"]
+      },
+      "10": {
+        "texto": "Pasar a «en curso»",
+        "codigo": ["await this.evaluations.setStatus"]
+      },
+      "11": {
+        "texto": "Auditar y avisar en vivo",
+        "codigo": ["this.sessionGateway.emitScoreUpdated"]
+      },
+      "12": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-12",
+      "3-4",
+      "3-5",
+      "4-12",
+      "5-6",
+      "5-8",
+      "6-5",
+      "6-7",
+      "7-12",
+      "8-9",
+      "9-10",
+      "9-11",
+      "10-11",
+      "11-12"
+    ],
+    "nota": "La condición compuesta del nodo 3 se prueba con sus dos valores (CB-06.4 y CB-06.5).",
+    "si": ["1-3", "3-4", "5-6", "6-5", "9-10"]
+  },
+  "CB-07": {
+    "desde": "async complete(",
+    "nodos": {
+      "1": {
+        "texto": "¿Existe la evaluación?",
+        "codigo": ["const evaluation = await"]
+      },
+      "2": {
+        "texto": "404"
+      },
+      "3": {
+        "texto": "Leer dimensiones y KPI excluidos",
+        "codigo": ["const excludedSectionIds"]
+      },
+      "4": {
+        "texto": "Quedarse con los KPI aplicables",
+        "codigo": ["const applicableIndicators"]
+      },
+      "5": {
+        "texto": "¿Falta alguna nota?",
+        "codigo": ["if (missing.length"]
+      },
+      "6": {
+        "texto": "422 con la lista de faltantes",
+        "codigo": ["throw new Unprocessable"]
+      },
+      "7": {
+        "texto": "Calcular y congelar los puntajes",
+        "codigo": ["const scores = this.computeScores"]
+      },
+      "8": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-8", "3-4", "4-5", "5-6", "5-7", "6-8", "7-8"],
+    "si": ["1-3", "5-6"]
+  },
+  "CB-08": {
+    "desde": "async createMeasure",
+    "nodos": {
+      "1": {
+        "texto": "¿Existe la evaluación?",
+        "codigo": ["const evaluation = await"]
+      },
+      "2": {
+        "texto": "404"
+      },
+      "3": {
+        "texto": "¿El KPI tiene nota?",
+        "codigo": ["!response ||"]
+      },
+      "4": {
+        "texto": "¿Es crítico?",
+        "codigo": ["!response.isCritical"]
+      },
+      "5": {
+        "texto": "422",
+        "codigo": ["throw new Unprocessable"]
+      },
+      "6": {
+        "texto": "¿Fin antes del inicio?",
+        "codigo": ["if (endDate < startDate)"]
+      },
+      "7": {
+        "texto": "400",
+        "codigo": ["throw new BadRequest"]
+      },
+      "8": {
+        "texto": "Crear la medida y auditar",
+        "codigo": ["const measure = await"]
+      },
+      "9": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-9",
+      "3-4",
+      "3-5",
+      "4-5",
+      "4-6",
+      "5-9",
+      "6-7",
+      "6-8",
+      "7-9",
+      "8-9"
+    ],
+    "si": ["1-3", "3-4", "4-6", "6-7"]
+  },
+  "CB-09": {
+    "desde": "private async resolveRiskThreshold",
+    "nodos": {
+      "1": {
+        "texto": "¿Hay umbral del país?",
+        "codigo": ["if (override !== null)"]
+      },
+      "2": {
+        "texto": "Usar el del país",
+        "codigo": ["return override"]
+      },
+      "3": {
+        "texto": "¿Hay umbral en la plantilla?",
+        "codigo": ["return templateRiskThreshold"]
+      },
+      "4": {
+        "texto": "Usar el de la plantilla",
+        "codigo": ["Number(templateRiskThreshold)"]
+      },
+      "5": {
+        "texto": "Usar 5",
+        "codigo": ["5;"]
+      },
+      "6": {
+        "texto": "Clasificar el riesgo"
+      },
+      "7": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-6", "3-4", "3-5", "4-6", "5-6", "6-7"],
+    "si": ["1-2", "3-4"]
+  },
+  "CB-10": {
+    "desde": "async loginWithPassword",
+    "nodos": {
+      "1": {
+        "texto": "¿Existe la cuenta?",
+        "codigo": ["!user ||"]
+      },
+      "2": {
+        "texto": "¿Está activa?",
+        "codigo": ["!user.isActive"]
+      },
+      "3": {
+        "texto": "¿No está eliminada?",
+        "codigo": ["user.deletedAt ||"]
+      },
+      "4": {
+        "texto": "¿Tiene contraseña?",
+        "codigo": ["!user.passwordHash"]
+      },
+      "5": {
+        "texto": "Comparar con un señuelo y 401",
+        "codigo": ["await this.hasher.compare(password, await"]
+      },
+      "6": {
+        "texto": "¿Coincide la contraseña?",
+        "codigo": ["if (!ok)"]
+      },
+      "7": {
+        "texto": "401",
+        "codigo": [
+          "throw new UnauthorizedException('Credenciales inválidas');\n    }\n    return"
+        ]
+      },
+      "8": {
+        "texto": "Abrir la sesión",
+        "codigo": ["return this.buildSession"]
+      },
+      "9": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-5",
+      "2-3",
+      "2-5",
+      "3-4",
+      "3-5",
+      "4-5",
+      "4-6",
+      "5-9",
+      "6-7",
+      "6-8",
+      "7-9",
+      "8-9"
+    ],
+    "si": ["1-2", "2-3", "3-4", "4-6", "6-8"]
+  },
+  "CB-11": {
+    "desde": "async rotate(",
+    "nodos": {
+      "1": {
+        "texto": "¿Está guardado?",
+        "codigo": ["if (!stored)"]
+      },
+      "2": {
+        "texto": "401 «Sesión inválida»",
+        "codigo": ["throw new UnauthorizedException"]
+      },
+      "3": {
+        "texto": "¿Ya venció?",
+        "codigo": ["if (stored.expiresAt"]
+      },
+      "4": {
+        "texto": "401 «Sesión expirada»",
+        "codigo": ["throw new UnauthorizedException('Sesión expirada')"]
+      },
+      "5": {
+        "texto": "¿Ya se usó?",
+        "codigo": ["const issued = stored"]
+      },
+      "6": {
+        "texto": "¿Gana la actualización?",
+        "codigo": ["return rotated.count"]
+      },
+      "7": {
+        "texto": "Emitir el token nuevo",
+        "codigo": ["return { userId: stored.userId, issued }"]
+      },
+      "8": {
+        "texto": "¿Dentro del margen de 30 s?",
+        "codigo": ["if (revokedAt &&"]
+      },
+      "9": {
+        "texto": "¿La familia sigue activa?",
+        "codigo": ["const active"]
+      },
+      "10": {
+        "texto": "Revocar la familia y 401",
+        "codigo": ["await this.revokeFamily"]
+      },
+      "11": {
+        "texto": "Emitir otro de la misma familia",
+        "codigo": [
+          "return {\n      userId: stored.userId,\n      issued: await"
+        ]
+      },
+      "12": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-12",
+      "3-4",
+      "3-5",
+      "4-12",
+      "5-6",
+      "5-8",
+      "6-7",
+      "6-8",
+      "7-12",
+      "8-9",
+      "8-10",
+      "9-10",
+      "9-11",
+      "10-12",
+      "11-12"
+    ],
+    "si": ["1-3", "3-4", "5-8", "6-7", "8-9", "9-11"]
+  },
+  "CB-12": {
+    "desde": "async canPerformAction",
+    "nodos": {
+      "1": {
+        "texto": "¿Es superadministrador?",
+        "codigo": ["if (isSuperAdmin)"]
+      },
+      "2": {
+        "texto": "Permitir",
+        "codigo": ["return {"]
+      },
+      "3": {
+        "texto": "Leer sus permisos",
+        "codigo": ["const permissions"]
+      },
+      "4": {
+        "texto": "¿Tiene ese permiso?",
+        "codigo": ["if (has(action))"]
+      },
+      "5": {
+        "texto": "Permitir",
+        "codigo": ["return { moduleCode, action, allowed: true }"]
+      },
+      "6": {
+        "texto": "¿Administra el módulo?",
+        "codigo": ["if (has('admin'))"]
+      },
+      "7": {
+        "texto": "Permitir",
+        "codigo": [
+          "return {\n        moduleCode,\n        action,\n        allowed: true,\n        reason: 'Module admin"
+        ]
+      },
+      "8": {
+        "texto": "Denegar",
+        "codigo": ["return { moduleCode, action, allowed: false"]
+      },
+      "9": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-9",
+      "3-4",
+      "4-5",
+      "4-6",
+      "5-9",
+      "6-7",
+      "6-8",
+      "7-9",
+      "8-9"
+    ],
+    "si": ["1-2", "4-5", "6-7"]
+  },
+  "CB-13": {
+    "desde": "async resolveProfileScope",
+    "nodos": {
+      "1": {
+        "texto": "¿Es superadministrador?",
+        "codigo": ["if (isSuperAdmin)"]
+      },
+      "2": {
+        "texto": "Todas las organizaciones"
+      },
+      "3": {
+        "texto": "¿Es administrador?",
+        "codigo": ["if (byCode.has('assessment_admin'))"]
+      },
+      "4": {
+        "texto": "¿Es evaluador?",
+        "codigo": ["if (byCode.has('assessment_evaluator'))"]
+      },
+      "5": {
+        "texto": "Solo las que tiene asignadas"
+      },
+      "6": {
+        "texto": "¿Es visualizador?",
+        "codigo": ["if (viewer)"]
+      },
+      "7": {
+        "texto": "¿Tiene todas habilitadas?",
+        "codigo": ["return visibility.allProfiles"]
+      },
+      "8": {
+        "texto": "Solo las habilitadas",
+        "codigo": ["{ AND: [{ id"]
+      },
+      "9": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-9",
+      "3-2",
+      "3-4",
+      "4-5",
+      "4-6",
+      "5-9",
+      "6-5",
+      "6-7",
+      "7-2",
+      "7-8",
+      "8-9"
+    ],
+    "si": ["1-2", "3-2", "4-5", "6-7", "7-2"]
+  },
+  "CB-14": {
+    "desde": "isOpen(",
+    "nodos": {
+      "1": {
+        "texto": "¿Nunca se abrió?",
+        "codigo": ["if (state.openUntil === null)"]
+      },
+      "2": {
+        "texto": "Cerrado",
+        "codigo": ["return false"]
+      },
+      "3": {
+        "texto": "¿Pasaron 5 minutos?",
+        "codigo": ["if (Date.now()"]
+      },
+      "4": {
+        "texto": "Reiniciar la cuenta y cerrar",
+        "codigo": ["state.openUntil = null"]
+      },
+      "5": {
+        "texto": "Abierto",
+        "codigo": ["return true"]
+      },
+      "6": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-6", "3-4", "3-5", "4-6", "5-6"],
+    "si": ["1-2", "3-4"]
+  },
+  "CB-15": {
+    "desde": "export async function withExportSlot",
+    "nodos": {
+      "1": {
+        "texto": "¿Los 2 cupos ocupados?",
+        "codigo": ["if (running >="]
+      },
+      "2": {
+        "texto": "¿Cola llena (20)?",
+        "codigo": ["if (waiting.length"]
+      },
+      "3": {
+        "texto": "503 por cola llena",
+        "codigo": ["throw new ServiceUnavailable"]
+      },
+      "4": {
+        "texto": "¿Se libera un cupo en 30 s?",
+        "codigo": ["await new Promise"]
+      },
+      "5": {
+        "texto": "503 por espera",
+        "codigo": ["if (index >= 0)"]
+      },
+      "6": {
+        "texto": "Generar el reporte",
+        "codigo": ["return await task()"]
+      },
+      "7": {
+        "texto": "Liberar el cupo"
+      },
+      "8": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-6",
+      "2-3",
+      "2-4",
+      "3-8",
+      "4-5",
+      "4-6",
+      "5-8",
+      "6-7",
+      "7-8"
+    ],
+    "simultaneo": true,
+    "nota": "El camino es el del reporte que se observa; los demás reportes del caso solo ocupan los cupos.",
+    "si": ["1-2", "2-3", "4-6"]
+  },
+  "CB-16": {
+    "desde": "async createMember",
+    "nodos": {
+      "1": {
+        "texto": "¿Pide superadministrador sin serlo?",
+        "codigo": ["if (input.isSuperAdmin &&"]
+      },
+      "2": {
+        "texto": "403",
+        "codigo": ["throw new Forbidden"]
+      },
+      "3": {
+        "texto": "¿Existe la cuenta?",
+        "codigo": ["if (user) {"]
+      },
+      "4": {
+        "texto": "¿Ya está en el proyecto?",
+        "codigo": ["if (alreadyMember)"]
+      },
+      "5": {
+        "texto": "409",
+        "codigo": [
+          "throw new ConflictException(\n          'Ese correo ya pertenece"
+        ]
+      },
+      "6": {
+        "texto": "¿Trae contraseña nueva?",
+        "codigo": ["if (input.password)"]
+      },
+      "7": {
+        "texto": "409",
+        "codigo": [
+          "throw new ConflictException(\n          'Ese correo ya tiene"
+        ]
+      },
+      "8": {
+        "texto": "¿Puede gestionar esa cuenta?",
+        "codigo": ["this.assertCanManageSuperAdmin"]
+      },
+      "9": {
+        "texto": "403"
+      },
+      "10": {
+        "texto": "¿Desactivada o eliminada?",
+        "codigo": ["if (!user.isActive ||"]
+      },
+      "11": {
+        "texto": "¿Puede reactivarla?",
+        "codigo": ["await this.assertCanManageAccount"]
+      },
+      "12": {
+        "texto": "403"
+      },
+      "13": {
+        "texto": "Reactivar la cuenta",
+        "codigo": ["await this.prisma.user.update("]
+      },
+      "14": {
+        "texto": "Crear la cuenta",
+        "codigo": ["user = await this.prisma.user.create"]
+      },
+      "15": {
+        "texto": "Agregar al proyecto",
+        "codigo": ["await this.prisma.organisationMember.create"]
+      },
+      "16": {
+        "texto": "¿Trae rol?",
+        "codigo": ["if (input.roleCode)"]
+      },
+      "17": {
+        "texto": "Asignar el rol",
+        "codigo": ["await this.rolesService.assign"]
+      },
+      "18": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "1-3",
+      "2-18",
+      "3-4",
+      "3-14",
+      "4-5",
+      "4-6",
+      "5-18",
+      "6-7",
+      "6-8",
+      "7-18",
+      "8-9",
+      "8-10",
+      "9-18",
+      "10-11",
+      "10-13",
+      "11-12",
+      "11-13",
+      "12-18",
+      "13-15",
+      "14-15",
+      "15-16",
+      "16-17",
+      "16-18",
+      "17-18"
+    ],
+    "si": ["1-2", "3-4", "4-5", "6-7", "8-10", "10-11", "11-13", "16-17"]
+  },
+  "CB-17": {
+    "desde": "export function weightedSectionAverage",
+    "nodos": {
+      "1": {
+        "texto": "Iniciar las sumas en 0",
+        "codigo": ["let totalWeight"]
+      },
+      "2": {
+        "texto": "¿Quedan KPI?"
+      },
+      "3": {
+        "texto": "¿Tiene nota?",
+        "codigo": ["if (score == null)"]
+      },
+      "4": {
+        "texto": "Sumar peso y nota",
+        "codigo": ["totalWeight += weight"]
+      },
+      "5": {
+        "texto": "¿Suma de pesos > 0?",
+        "codigo": ["return totalWeight > 0"]
+      },
+      "6": {
+        "texto": "Dividir",
+        "codigo": ["weightedSum / totalWeight"]
+      },
+      "7": {
+        "texto": "Devolver 0",
+        "codigo": ["0;\n}"]
+      },
+      "8": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": [
+      "1-2",
+      "2-3",
+      "2-5",
+      "3-2",
+      "3-4",
+      "4-2",
+      "5-6",
+      "5-7",
+      "6-8",
+      "7-8"
+    ],
+    "si": ["2-3", "3-4", "5-6"]
+  },
+  "CB-18": {
+    "desde": "export function observationAfterRescore",
+    "nodos": {
+      "1": {
+        "texto": "¿Había nota?",
+        "codigo": ["previousScore !== null"]
+      },
+      "2": {
+        "texto": "¿La nota cambió?",
+        "codigo": ["previousScore !== nextScore"]
+      },
+      "3": {
+        "texto": "Vaciar la observación",
+        "codigo": ["\"\""]
+      },
+      "4": {
+        "texto": "Conservar la observación",
+        "codigo": ["observation;"]
+      },
+      "5": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-4", "2-3", "2-4", "3-5", "4-5"],
+    "si": ["1-2", "2-3"]
+  },
+  "CB-19": {
+    "desde": "export function parseDateOnly",
+    "nodos": {
+      "1": {
+        "texto": "¿Tiene forma de fecha?",
+        "codigo": ["if (!match)"]
+      },
+      "2": {
+        "texto": "Fecha inválida",
+        "codigo": ["return new Date(NaN)"]
+      },
+      "3": {
+        "texto": "Armar la fecha local",
+        "codigo": ["return new Date(Number"]
+      },
+      "4": {
+        "texto": "¿Fecha inválida?",
+        "codigo": ["return Number.isNaN"]
+      },
+      "5": {
+        "texto": "Mostrar «—»",
+        "codigo": ["\"—\""]
+      },
+      "6": {
+        "texto": "Mostrar la fecha",
+        "codigo": ["date.toLocaleDateString"]
+      },
+      "7": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-4", "3-4", "4-5", "4-6", "5-7", "6-7"],
+    "nota": "La complejidad es 3, pero solo hay dos caminos posibles: una fecha inválida (2) siempre muestra «—» (5).",
+    "si": ["1-3", "4-5"]
+  },
+  "CB-20": {
+    "desde": "export function webUrl",
+    "nodos": {
+      "1": {
+        "texto": "¿Es un enlace bien formado?",
+        "codigo": ["const url"]
+      },
+      "2": {
+        "texto": "Sin enlace",
+        "codigo": ["return null;\n  }\n}"]
+      },
+      "3": {
+        "texto": "¿Es https?",
+        "codigo": ["url.protocol === \"https:\""]
+      },
+      "4": {
+        "texto": "¿Es http?",
+        "codigo": ["url.protocol === \"http:\""]
+      },
+      "5": {
+        "texto": "Devolver el enlace",
+        "codigo": ["url.href"]
+      },
+      "6": {
+        "texto": "Sin enlace",
+        "codigo": ["null;\n  } catch"]
+      },
+      "7": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-7", "3-4", "3-5", "4-5", "4-6", "5-7", "6-7"],
+    "si": ["1-3", "3-5", "4-5"]
+  },
+  "CB-21": {
+    "desde": "export function marginalGain",
+    "nodos": {
+      "1": {
+        "texto": "¿El KPI está en una dimensión?",
+        "codigo": ["if (!section)"]
+      },
+      "2": {
+        "texto": "Devolver 0",
+        "codigo": ["return 0"]
+      },
+      "3": {
+        "texto": "¿Algún total de pesos es 0?",
+        "codigo": ["if (sectionWeightTotal === 0"]
+      },
+      "4": {
+        "texto": "Devolver 0",
+        "codigo": ["return 0;\n  return"]
+      },
+      "5": {
+        "texto": "Calcular la ganancia",
+        "codigo": ["return (\n"]
+      },
+      "6": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "1-3", "2-6", "3-4", "3-5", "4-6", "5-6"],
+    "si": ["1-3", "3-4"]
+  },
+  "CB-22": {
+    "desde": "export async function flushAssessmentQueue",
+    "nodos": {
+      "1": {
+        "texto": "Leer lo pendiente",
+        "codigo": ["const pending"]
+      },
+      "2": {
+        "texto": "¿Quedan guardados?"
+      },
+      "3": {
+        "texto": "¿El envío funciona?",
+        "codigo": ["await send(item)"]
+      },
+      "4": {
+        "texto": "Quitarlo de la cola",
+        "codigo": ["await removeAssessmentSave"]
+      },
+      "5": {
+        "texto": "Contar enviados y pendientes",
+        "codigo": ["const succeeded"]
+      },
+      "6": {
+        "texto": "Fin"
+      }
+    },
+    "aristas": ["1-2", "2-3", "2-5", "3-2", "3-4", "4-2", "5-6"],
+    "si": ["2-3", "3-4"]
+  }
+}
