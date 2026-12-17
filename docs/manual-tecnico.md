@@ -146,7 +146,7 @@ heroku pg:backups:capture -a evaluartesis
 - Vercel › `evaluar` › Settings › Deployment Checks: exigir «Estilo, tipos,
   pruebas y compilación» antes de publicar en producción.
 
-**Volver atrás. Servidor: `heroku rollback -a evaluartesis`; no deshace
+**Volver atrás.** Servidor: `heroku rollback -a evaluartesis`; no deshace
 migraciones. Web: panel de Vercel › Deployments › Instant Rollback. Si una
 migración dañó datos, se restaura el respaldo previo.
 

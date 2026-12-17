@@ -56,7 +56,7 @@ describe('AssessmentLlmClientService provider selection', () => {
     );
 
     await expect(client.complete('system', 'user', 100, 0.2)).rejects.toThrow(
-      'GEMINI_API_KEY is not set',
+      'La asistencia con IA no está disponible',
     );
     expect(httpService.post).not.toHaveBeenCalled();
   });
@@ -113,7 +113,7 @@ describe('AssessmentLlmClientService circuit breaker', () => {
     const callCountBeforeOpenCheck = (httpService.post as jest.Mock).mock.calls
       .length;
     await expect(client.complete('sys', 'user', 100, 0.1)).rejects.toThrow(
-      /temporarily disabled/,
+      /La asistencia con IA no está disponible/,
     );
     expect((httpService.post as jest.Mock).mock.calls.length).toBe(
       callCountBeforeOpenCheck,

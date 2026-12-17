@@ -10,6 +10,7 @@ guarda en el repositorio.
 |---|---|---|---|---|
 | Local | `localhost:5173` (Vite) | `localhost:3100` | PostgreSQL en Docker (`docker-compose.yml`, puerto 5434) con el seed de demostración | A mano |
 | Pruebas automáticas | Compilación en GitHub Actions | Jest y Supertest en GitHub Actions | PostgreSQL 15 desechable, creada y destruida en cada ejecución | En cada pull request a `develop` y a `main` |
+| Copia aislada | `localhost:5273` | `localhost:3200` | PostgreSQL temporal con datos de prueba (`TesisFrontend/e2e/docker-compose.yml`) | Al correr las [pruebas de interfaz](pruebas/interfaz.md) |
 | Vista previa de la web | URL propia de Vercel por cada pull request (entorno *Preview*) | La API de la demo | La de la demo | En cada pull request del repositorio web |
 | **Demo desplegada (entorno de pruebas con la fundación)** | Vercel, entorno *Production* (`evaluar-ochre.vercel.app`) | Heroku, aplicación `evaluartesis` | Heroku Postgres (complemento de la aplicación) | Al integrar en `main`, con la integración continua del pull request en verde |
 
@@ -71,3 +72,9 @@ La integración continua no usa secretos: genera un `JWT_SECRET` de prueba con
   `JWT_SECRET` o claves de IA con valor).
 - GitHub no guarda secretos ni variables en ninguno de los dos repositorios ni
   en sus entornos.
+
+## Verificación del 16 de diciembre de 2026
+
+Se repitió sobre todo el historial (141 y 134 commits), con el mismo resultado: ningún
+`.env` versionado y ninguna clave real. Solo aparecen los valores de ejemplo del entorno
+local, las contraseñas de las pruebas y las bases en `localhost`.

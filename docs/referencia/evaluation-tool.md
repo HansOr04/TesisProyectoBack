@@ -3,6 +3,14 @@
 
 ## Dominio
 
+### ai-response.error.ts
+
+`src/modules/evaluation-tool/domain/ai-response.error.ts`
+
+| Elemento | Tipo | Qué es |
+|---|---|---|
+| `AiResponseError` | clase | La respuesta de la IA no se puede leer. Es un error del dominio, sin relación con HTTP |
+
 ### evaluation-tool-ai.types.ts
 
 `src/modules/evaluation-tool/domain/evaluation-tool-ai.types.ts`
@@ -143,6 +151,14 @@ Campos:
 
 
 ## Aplicación
+
+### ai-response.ts
+
+`src/modules/evaluation-tool/application/ai-response.ts`
+
+| Elemento | Tipo | Qué es |
+|---|---|---|
+| `readAiResponse(read)` | función | Lee la respuesta de la IA y, si el dominio la rechaza con `AiResponseError`, responde 502 |
 
 ### evaluation-tool-ai.service.ts
 

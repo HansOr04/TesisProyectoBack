@@ -57,6 +57,11 @@ flowchart TD
 - **infrastructure**: adaptadores que cumplen los puertos.
 - **presentation**: controladores, DTO y guardas.
 
+Un módulo solo crea las capas que usa. Tienen las cuatro `identity`, `assessment-core`,
+`evaluation-tool`, `risk-tool` y `assessment-analytics`. `organizational-tool`,
+`capacity-tool` y `audit` no necesitan adaptadores propios; `assessment-ai` no publica
+rutas y `assessment-session` solo tiene el puerto y su pasarela de tiempo real.
+
 Los módulos de identidad y núcleo usan `PrismaService` directo en sus casos de
 uso; los puertos se aplican donde cambiar la implementación tiene sentido
 (herramientas, analítica, IA, cifrado, tokens y OAuth).

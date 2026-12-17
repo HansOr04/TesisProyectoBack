@@ -1,10 +1,12 @@
-import { BadGatewayException, Injectable, Optional } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { StructuredLoggerService } from '../../../shared/infrastructure/logging/structured-logger.service';
 import { AssessmentLlmClientService } from '../../assessment-ai/application/assessment-llm-client.service';
 import {
   ANTI_HALLUCINATION_RULE,
   EvaluationToolAiService,
 } from '../../evaluation-tool/application/evaluation-tool-ai.service';
+import { readAiResponse } from '../../evaluation-tool/application/ai-response';
+import { AiResponseError } from '../../evaluation-tool/domain/ai-response.error';
 import {
   AiIndicatorContext,
   extractJson,
@@ -74,9 +76,11 @@ export class RiskToolAiService extends EvaluationToolAiService {
       itemCount: riskItems.length,
       tokensUsed: result.tokensUsed,
     });
-    return parseAiRiskMeasureSuggestions(
-      result.text,
-      riskItems.map((i) => i.indicatorId),
+    return readAiResponse(() =>
+      parseAiRiskMeasureSuggestions(
+        result.text,
+        riskItems.map((i) => i.indicatorId),
+      ),
     );
   }
 }
@@ -87,7 +91,7 @@ export function parseAiRiskMeasureSuggestions(
 ): AiRiskMeasureSuggestion[] {
   const parsed = extractJson(raw, 'array');
   if (!Array.isArray(parsed)) {
-    throw new BadGatewayException('AI response was not a JSON array');
+    throw new AiResponseError('AI response was not a JSON array');
   }
   const validIds = new Set(validIndicatorIds);
   return parsed.filter(
