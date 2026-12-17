@@ -21,6 +21,9 @@ export const DEFAULT_AI_TIMEOUT_MS = 25_000;
 
 export const AI_CACHE_TTL_DAYS = 90;
 
+const AI_UNAVAILABLE =
+  'La asistencia con IA no está disponible en este momento. Puedes seguir calificando e intentarlo más tarde.';
+
 @Injectable()
 export class AssessmentLlmClientService {
   private readonly provider: AiProvider;
@@ -56,9 +59,7 @@ export class AssessmentLlmClientService {
     options?: AiCompletionOptions,
   ): Promise<AiCompletionResult> {
     if (this.missingApiKeyVar) {
-      throw new ServiceUnavailableException(
-        `AI provider (${this.providerName}) is not configured: ${this.missingApiKeyVar} is not set.`,
-      );
+      throw new ServiceUnavailableException(AI_UNAVAILABLE);
     }
     const cacheKey = options?.cache
       ? this.cacheKey(systemPrompt, userPrompt, maxOutputTokens, options)
@@ -68,9 +69,7 @@ export class AssessmentLlmClientService {
       if (cached && (options?.isUsable?.(cached.text) ?? true)) return cached;
     }
     if (this.circuitBreaker.isOpen(this.providerName)) {
-      throw new ServiceUnavailableException(
-        `AI provider (${this.providerName}) temporarily disabled after repeated failures. Try again in a few minutes.`,
-      );
+      throw new ServiceUnavailableException(AI_UNAVAILABLE);
     }
     try {
       const result = await this.provider.complete(
@@ -107,9 +106,7 @@ export class AssessmentLlmClientService {
         error instanceof Error ? error : undefined,
         { responseData },
       );
-      throw new ServiceUnavailableException(
-        `AI provider (${this.providerName}) request failed. Check AI_PROVIDER credentials.`,
-      );
+      throw new ServiceUnavailableException(AI_UNAVAILABLE);
     }
   }
 

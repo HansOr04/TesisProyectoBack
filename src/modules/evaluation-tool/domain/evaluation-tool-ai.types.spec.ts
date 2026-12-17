@@ -1,4 +1,4 @@
-import { BadGatewayException } from '@nestjs/common';
+import { AiResponseError } from './ai-response.error';
 import {
   parseAiMeasureSuggestions,
   parseAiInconsistencyFindings,
@@ -55,16 +55,16 @@ describe('parseAiMeasureSuggestions (anti-hallucination guard)', () => {
     expect(result).toEqual([]);
   });
 
-  it('throws BadGatewayException when the response has no JSON array at all', () => {
+  it('throws AiResponseError when the response has no JSON array at all', () => {
     expect(() =>
       parseAiMeasureSuggestions('lo siento, no puedo ayudar con eso', ['i1']),
-    ).toThrow(BadGatewayException);
+    ).toThrow(AiResponseError);
   });
 
-  it('throws BadGatewayException when the JSON is malformed', () => {
+  it('throws AiResponseError when the JSON is malformed', () => {
     expect(() =>
       parseAiMeasureSuggestions('[{"indicatorId": "i1",]', ['i1']),
-    ).toThrow(BadGatewayException);
+    ).toThrow(AiResponseError);
   });
 });
 
@@ -116,18 +116,18 @@ describe('parseAiInconsistencyFindings (anti-hallucination guard)', () => {
     expect(result).toEqual([]);
   });
 
-  it('throws BadGatewayException when the response has no JSON array at all', () => {
+  it('throws AiResponseError when the response has no JSON array at all', () => {
     expect(() =>
       parseAiInconsistencyFindings('lo siento, no puedo ayudar con eso', [
         'i1',
       ]),
-    ).toThrow(BadGatewayException);
+    ).toThrow(AiResponseError);
   });
 
-  it('throws BadGatewayException when the JSON is malformed', () => {
+  it('throws AiResponseError when the JSON is malformed', () => {
     expect(() =>
       parseAiInconsistencyFindings('[{"indicatorIds": ["i1"],]', ['i1']),
-    ).toThrow(BadGatewayException);
+    ).toThrow(AiResponseError);
   });
 });
 
@@ -233,16 +233,16 @@ describe('parseAiReportInsights (anti-hallucination guard)', () => {
     });
   });
 
-  it('throws BadGatewayException when the response has no JSON object at all', () => {
+  it('throws AiResponseError when the response has no JSON object at all', () => {
     expect(() =>
       parseAiReportInsights('lo siento, no puedo ayudar con eso', ['1']),
-    ).toThrow(BadGatewayException);
+    ).toThrow(AiResponseError);
   });
 
-  it('throws BadGatewayException when the JSON is malformed', () => {
+  it('throws AiResponseError when the JSON is malformed', () => {
     expect(() =>
       parseAiReportInsights('{"keyFindings": ["a",]}', ['1']),
-    ).toThrow(BadGatewayException);
+    ).toThrow(AiResponseError);
   });
 });
 

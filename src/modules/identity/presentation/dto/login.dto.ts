@@ -13,6 +13,6 @@ export class LoginDto {
 export class OAuthLoginDto {
   @IsString()
   @IsNotEmpty()
-  @MaxLength(255)
+  @MaxLength(4096)
   idToken: string;
 }
