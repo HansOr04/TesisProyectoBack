@@ -84,3 +84,14 @@ sacar un respaldo del estado actual con `pg:backups:capture`.
   evaluaciones y genera los Excel.
 - El 25 de noviembre `pg:backups` mostró los 7 respaldos diarios (del 19 al 25,
   `a012` a `a019` sin contar el manual `b017`), todos `Completed`: CA-66.2 cumplido.
+
+## Verificación del 16 de diciembre de 2026
+
+Con el respaldo del 14 de noviembre (`a007`), en un contenedor `postgres:18` borrado al
+terminar:
+
+- Se restauró sin errores y tiene los 149 indicadores vigentes de Terra 360: 73, 30 y 46.
+- Las 4 migraciones posteriores al respaldo se aplicaron sin perder organizaciones.
+- Una migración con un error puesto a propósito termina con código 1. En Heroku las
+  migraciones corren en la fase `release`: si termina con error, la versión nueva no se
+  publica. Esa parte no se provocó en producción.

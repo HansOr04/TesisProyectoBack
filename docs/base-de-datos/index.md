@@ -42,8 +42,10 @@ erDiagram
 
 ## Convenciones
 
-- **Inquilino.** Los datos de evaluación llevan `organisation`, el proyecto dueño.
-  Toda consulta filtra por él.
+- **Inquilino.** Las seis tablas principales de evaluación llevan `organisation`, el
+  proyecto dueño, con clave foránea a `Organisation`, y toda consulta filtra por él.
+  Las demás (secciones, indicadores, respuestas, riesgos, mitigación y exclusiones)
+  llegan al proyecto por la clave foránea obligatoria de su tabla principal.
 - **Claves.** `cuid` como texto, salvo `Organisation` (un texto legible) y
   `AssessmentAiCache` (un sha256).
 - **Borrado lógico.** `deletedAt` con fecha significa borrado. No hay un filtro
@@ -58,7 +60,7 @@ erDiagram
 
 | Enumeración | Valores |
 |---|---|
-| `AssessmentTool` | `ORGANIZATIONAL`, `CAPACITY`, `RISK` |
+| `AssessmentTool` | `ORGANIZATIONAL` (73 indicadores en 6 dimensiones), `CAPACITY` (30 indicadores en 4 áreas), `RISK` (46 indicadores en 4 principios) |
 | `AssessmentEvaluationStatus` | `DRAFT`, `IN_PROGRESS`, `COMPLETED`, `ARCHIVED` |
 | `AssessmentRiskClass` | `NEGLIGIBLE`, `NON_NEGLIGIBLE` |
 | `AssessmentMeasureStatus` | `PENDING`, `IN_PROGRESS`, `DONE` |

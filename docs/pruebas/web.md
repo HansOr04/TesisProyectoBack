@@ -1,6 +1,8 @@
 # Web: pruebas
 
-Lógica y componentes de la web con Vitest y Testing Library (`*.test.ts(x)` junto al código). Corrida del 1 de diciembre de 2026.
+Lógica y componentes de la web con Vitest y Testing Library (`*.test.ts(x)` junto al código). Corrida del 16 de diciembre de 2026.
+
+Aquí están los 69 casos por comportamiento. Los 30 de [caja blanca](caja-blanca.md) tienen su propia página.
 
 ## Por archivo
 
@@ -16,6 +18,7 @@ Lógica y componentes de la web con Vitest y Testing Library (`*.test.ts(x)` jun
 | [`measure-progress-dialog.test.tsx`](#measure-progress-dialog-test-tsx) | Avance de una medida | HU-34 | 3 | ✅ 3/3 |
 | [`section-panel.test.tsx`](#section-panel-test-tsx) | Formulario de una dimensión | HU-29 | 3 | ✅ 3/3 |
 | [`session-expired-dialog.test.tsx`](#session-expired-dialog-test-tsx) | Sesión vencida | HU-25 | 4 | ✅ 4/4 |
+| [`wording-proposal.test.tsx`](#wording-proposal-test-tsx) | Redacción propuesta por la IA | HU-39 | 8 | ✅ 8/8 |
 | [`critical-card.test.tsx`](#critical-card-test-tsx) | Tarjeta roja del panel de cada herramienta | HU-28 | 3 | ✅ 3/3 |
 | [`offline-queue.test.ts`](#offline-queue-test-ts) | Cola sin conexión | HU-42 | 4 | ✅ 4/4 |
 | [`session-token.test.ts`](#session-token-test-ts) | Renovación de la sesión | HU-71 | 6 | ✅ 6/6 |
@@ -189,3 +192,14 @@ Lógica y componentes de la web con Vitest y Testing Library (`*.test.ts(x)` jun
 |---|---|---|
 | W60 | acepta direcciones http y https | ✅ |
 | W61 | rechaza lo demás | ✅ |
+
+### wording-proposal.test.tsx {#wording-proposal-test-tsx}
+
+`src/modules/assessment-core/presentation/components/wording-proposal.test.tsx` · Redacción propuesta por la IA · HU-39
+
+| # | Caso | Resultado |
+|---|---|---|
+| W62 | no cambia la observación hasta aceptarla, en las dos tarjetas de calificación | ✅ |
+| W63 | se puede descartar, en las dos tarjetas | ✅ |
+| W64 | desaparece si cambia la nota, en las dos tarjetas | ✅ |
+| W65 | si la IA falla no muestra propuesta, en las dos tarjetas | ✅ |

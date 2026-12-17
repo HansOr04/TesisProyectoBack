@@ -92,6 +92,8 @@ nav:
       - Servidor, unitarias: pruebas/servidor-unitarias.md
       - Servidor, integración: pruebas/servidor-integracion.md
       - Web: pruebas/web.md
+      - Caja blanca: pruebas/caja-blanca.md
+      - Interfaz: pruebas/interfaz.md
       - No funcionales: pruebas/no-funcionales.md
   - Expandir:
       - Servidor: como-expandir.md
