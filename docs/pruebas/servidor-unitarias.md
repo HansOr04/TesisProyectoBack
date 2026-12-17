@@ -1,6 +1,8 @@
 # Servidor: pruebas unitarias
 
-Cada pieza por separado, con la base y la red simuladas. Están junto al código (`*.spec.ts`). Corrida del 1 de diciembre de 2026.
+Cada pieza por separado, con la base y la red simuladas. Están junto al código (`*.spec.ts`). Corrida del 16 de diciembre de 2026.
+
+Aquí están los 265 casos por comportamiento. Los 125 de [caja blanca](caja-blanca.md) tienen su propia página.
 
 ## Por archivo
 
@@ -22,6 +24,9 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 | [`indicator-measure-tool.service.spec.ts`](#indicator-measure-tool-service-spec-ts) | Herramientas por KPI: estructura, calificación, cierre, medidas, IA y reporte | HU-29 a HU-35, HU-43 | 35 | ✅ 35/35 |
 | [`organisations-overview.spec.ts`](#organisations-overview-spec-ts) | Críticos del panel general de las tres herramientas | HU-28 | 16 | ✅ 16/16 |
 | [`evaluation-tool-ai.types.spec.ts`](#evaluation-tool-ai-types-spec-ts) | Lectura de las respuestas de la IA | HU-39 | 23 | ✅ 23/23 |
+| [`ai-response.spec.ts`](#ai-response-spec-ts) | Respuesta ilegible de la IA | HU-39 | 3 | ✅ 3/3 |
+| [`google-oauth-verifier.spec.ts`](#google-oauth-verifier-spec-ts) | Verificación del token de Google | HU-16 | 4 | ✅ 4/4 |
+| [`login.dto.spec.ts`](#login-dto-spec-ts) | Datos del inicio con Google | HU-16 | 5 | ✅ 5/5 |
 | [`risk-tool-ai.service.spec.ts`](#risk-tool-ai-service-spec-ts) | IA de Riesgos | HU-39 | 19 | ✅ 19/19 |
 | [`risk-tool.service.spec.ts`](#risk-tool-service-spec-ts) | Herramienta de Riesgos | HU-37, HU-38, HU-40 | 32 | ✅ 32/32 |
 | [`server-error-monitor.service.spec.ts`](#server-error-monitor-service-spec-ts) | Contador de errores para las alertas | HU-72 | 2 | ✅ 2/2 |
@@ -388,3 +393,36 @@ Cada pieza por separado, con la base y la red simuladas. Están junto al código
 |---|---|---|
 | S219 | never runs more tasks than the configured concurrency | ✅ |
 | S220 | releases the slot when the task throws | ✅ |
+
+### ai-response.spec.ts {#ai-response-spec-ts}
+
+`src/modules/evaluation-tool/application/ai-response.spec.ts` · Respuesta ilegible de la IA · HU-39
+
+| # | Caso | Resultado |
+|---|---|---|
+| S289 | devuelve lo que se leyó | ✅ |
+| S290 | una respuesta ilegible de la IA sale como 502 | ✅ |
+| S291 | otro error no se disfraza de 502 | ✅ |
+
+### google-oauth-verifier.spec.ts {#google-oauth-verifier-spec-ts}
+
+`src/modules/identity/infrastructure/google-oauth-verifier.spec.ts` · Verificación del token de Google · HU-16
+
+| # | Caso | Resultado |
+|---|---|---|
+| S292 | sin GOOGLE_OAUTH_CLIENT_ID responde 401 | ✅ |
+| S293 | un token que no es de Google responde 401, no 500 | ✅ |
+| S294 | un token sin correo responde 401 | ✅ |
+| S295 | un token válido entrega la identidad con el correo en minúsculas | ✅ |
+
+### login.dto.spec.ts {#login-dto-spec-ts}
+
+`src/modules/identity/presentation/dto/login.dto.spec.ts` · Datos del inicio con Google · HU-16
+
+| # | Caso | Resultado |
+|---|---|---|
+| S296 | acepta un token del tamaño de los que emite Google | ✅ |
+| S297 | acepta hasta 4096 caracteres | ✅ |
+| S298 | rechaza un token vacío | ✅ |
+| S299 | rechaza la falta del token | ✅ |
+| S300 | rechaza un token que no es texto | ✅ |

@@ -1,4 +1,4 @@
-import { BadGatewayException } from '@nestjs/common';
+import { AiResponseError } from './ai-response.error';
 
 export interface AiIndicatorContext {
   code: string;
@@ -108,7 +108,7 @@ export function extractJson(raw: string, shape: 'array' | 'object'): unknown {
   const close = shape === 'array' ? ']' : '}';
   const start = raw.indexOf(open);
   if (start === -1) {
-    throw new BadGatewayException('AI response was not valid JSON');
+    throw new AiResponseError('AI response was not valid JSON');
   }
   let depth = 0;
   let inString = false;
@@ -131,7 +131,7 @@ export function extractJson(raw: string, shape: 'array' | 'object'): unknown {
       }
     }
   }
-  throw new BadGatewayException('AI response was not valid JSON');
+  throw new AiResponseError('AI response was not valid JSON');
 }
 
 export function parseAiMeasureSuggestions(
@@ -141,7 +141,7 @@ export function parseAiMeasureSuggestions(
   const parsed = extractJson(raw, 'array');
 
   if (!Array.isArray(parsed)) {
-    throw new BadGatewayException('AI response was not a JSON array');
+    throw new AiResponseError('AI response was not a JSON array');
   }
 
   const validIds = new Set(validIndicatorIds);
@@ -163,7 +163,7 @@ export function parseAiInconsistencyFindings(
   const parsed = extractJson(raw, 'array');
 
   if (!Array.isArray(parsed)) {
-    throw new BadGatewayException('AI response was not a JSON array');
+    throw new AiResponseError('AI response was not a JSON array');
   }
 
   const validIds = new Set(validIndicatorIds);
@@ -187,7 +187,7 @@ export function parseAiReportInsights(
   const parsed = extractJson(raw, 'object');
 
   if (typeof parsed !== 'object' || parsed === null) {
-    throw new BadGatewayException('AI response was not a JSON object');
+    throw new AiResponseError('AI response was not a JSON object');
   }
 
   const candidate = parsed as Partial<AiReportInsights>;
@@ -276,7 +276,7 @@ export function parseInsightPoints(
 export function parseAiSwot(raw: string): AiSwot {
   const parsed = extractJson(raw, 'object');
   if (typeof parsed !== 'object' || parsed === null) {
-    throw new BadGatewayException('AI response was not a JSON object');
+    throw new AiResponseError('AI response was not a JSON object');
   }
   const v = parsed as Record<string, unknown>;
   const list = (value: unknown) =>
@@ -293,7 +293,7 @@ export function parseAiSwot(raw: string): AiSwot {
     threats: list(v.threats),
   };
   if (Object.values(swot).every((l) => l.length === 0)) {
-    throw new BadGatewayException('AI response had an empty SWOT');
+    throw new AiResponseError('AI response had an empty SWOT');
   }
   return swot;
 }

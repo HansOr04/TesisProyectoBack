@@ -24,11 +24,10 @@ export class GoogleOAuthVerifier implements OAuthVerifierPort {
         'Login con Google no está configurado (GOOGLE_OAUTH_CLIENT_ID)',
       );
     }
-    const ticket = await this.client.verifyIdToken({
-      idToken,
-      audience: this.clientId,
-    });
-    const payload = ticket.getPayload();
+    const payload = await this.client
+      .verifyIdToken({ idToken, audience: this.clientId })
+      .then((ticket) => ticket.getPayload())
+      .catch(() => undefined);
     if (!payload?.sub || !payload.email) {
       throw new UnauthorizedException('Token de Google inválido');
     }

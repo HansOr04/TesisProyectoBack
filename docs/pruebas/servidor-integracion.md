@@ -1,6 +1,6 @@
 # Servidor: pruebas de integración
 
-La API completa contra PostgreSQL con migraciones y datos base (`test/*.e2e-spec.ts`). Crean y borran sus propios datos. Corrida del 1 de diciembre de 2026.
+La API completa contra PostgreSQL con migraciones y datos base (`test/*.e2e-spec.ts`). Crean y borran sus propios datos. Corrida del 16 de diciembre de 2026.
 
 ## Por archivo
 

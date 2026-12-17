@@ -95,7 +95,7 @@ export class UpdateAssessmentProfileDto {
   @IsString()
   @MaxLength(255)
   @IsContactPhone()
-  contactPhone?: string;
+  contactPhone?: string | null;
 
   @IsOptional()
   @IsString()

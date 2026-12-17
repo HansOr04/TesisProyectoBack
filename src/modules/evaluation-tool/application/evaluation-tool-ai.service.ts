@@ -21,6 +21,7 @@ import {
   parseAiSwot,
   countryName,
 } from '../domain/evaluation-tool-ai.types';
+import { readAiResponse } from './ai-response';
 
 export interface AiDomainContext {
   domain: string;
@@ -187,9 +188,11 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido, sin texto adicional antes o 
       itemCount: criticalItems.length,
       tokensUsed: result.tokensUsed,
     });
-    return parseAiMeasureSuggestions(
-      result.text,
-      criticalItems.map((i) => i.indicatorId),
+    return readAiResponse(() =>
+      parseAiMeasureSuggestions(
+        result.text,
+        criticalItems.map((i) => i.indicatorId),
+      ),
     );
   }
 
@@ -217,9 +220,11 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido, sin texto adicional antes o 
       itemCount: items.length,
       tokensUsed: result.tokensUsed,
     });
-    return parseAiInconsistencyFindings(
-      result.text,
-      items.map((i) => i.indicatorId),
+    return readAiResponse(() =>
+      parseAiInconsistencyFindings(
+        result.text,
+        items.map((i) => i.indicatorId),
+      ),
     );
   }
 
@@ -378,7 +383,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON válido, sin texto adicional antes o 
     parse: (text: string) => T,
   ): T {
     try {
-      return parse(text);
+      return readAiResponse(() => parse(text));
     } catch (error) {
       this.logger?.warn(
         `${this.context.logLabel} AI: unreadable ${capability} response`,

@@ -267,7 +267,7 @@ Notas:
 | Método | Acceso | Qué hace |
 |---|---|---|
 | `enabled()` | público | Si hay Client ID configurado |
-| `verify(idToken)` | público | Verifica el id_token |
+| `verify(idToken)` | público | Verifica el id_token. Si es inválido, alterado o de otra aplicación, responde 401 |
 
 ### jwt-token-issuer.ts
 
@@ -337,7 +337,7 @@ Notas:
 | Elemento | Tipo | Qué es |
 |---|---|---|
 | `LoginDto` | clase | Correo y contraseña |
-| `OAuthLoginDto` | clase | id_token de Google |
+| `OAuthLoginDto` | clase | id_token de Google, de hasta 4096 caracteres (los de Google pasan de 1000) |
 
 ### organisation.dto.ts
 

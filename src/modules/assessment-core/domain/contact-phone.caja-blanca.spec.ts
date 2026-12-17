@@ -1,0 +1,113 @@
+import { cajaBlanca } from '../../../../test/helpers/caja-blanca';
+import { isValidContactPhone } from './contact-phone';
+
+const caso = (
+  n: number,
+  tipo: 'Camino feliz' | 'Error' | 'Límite',
+  camino: string,
+  titulo: string,
+  valor: unknown,
+  esperado: boolean,
+) => ({
+  id: `CB-03.${n}`,
+  tipo,
+  camino,
+  caso: titulo,
+  entrada: JSON.stringify(valor) ?? 'undefined',
+  esperado,
+  ejecutar: () => isValidContactPhone(valor),
+});
+
+cajaBlanca(
+  {
+    codigo: 'CB-03',
+    nombre: 'Teléfono de contacto según el país',
+    archivo: 'src/modules/assessment-core/domain/contact-phone.ts',
+    funcion: 'isValidContactPhone',
+  },
+  [
+    caso(
+      1,
+      'Camino feliz',
+      '1-3-5-6-9',
+      'Ecuador con sus nueve dígitos',
+      '+593 991234567',
+      true,
+    ),
+    caso(
+      2,
+      'Camino feliz',
+      '1-3-5-7-8-9',
+      'País fuera de la tabla con longitud aceptada',
+      '+34 612345678',
+      true,
+    ),
+    caso(
+      3,
+      'Límite',
+      '1-3-5-6-9',
+      'Ecuador con un dígito menos',
+      '+593 99123456',
+      false,
+    ),
+    caso(
+      4,
+      'Límite',
+      '1-3-5-6-9',
+      'Ecuador con un dígito más',
+      '+593 9912345678',
+      false,
+    ),
+    caso(
+      5,
+      'Límite',
+      '1-3-5-7-9',
+      'Otro país, un dígito bajo el mínimo (7)',
+      '+34 6123456',
+      false,
+    ),
+    caso(
+      6,
+      'Límite',
+      '1-3-5-7-8-9',
+      'Otro país, justo en el mínimo (8)',
+      '+34 61234567',
+      true,
+    ),
+    caso(
+      7,
+      'Límite',
+      '1-3-5-7-8-9',
+      'Otro país, justo en el máximo (11)',
+      '+34 61234567890',
+      true,
+    ),
+    caso(
+      8,
+      'Límite',
+      '1-3-5-7-8-9',
+      'Otro país, un dígito sobre el máximo (12)',
+      '+34 612345678901',
+      false,
+    ),
+    caso(9, 'Error', '1-2-9', 'Valor que no es texto', 593991234567, false),
+    caso(10, 'Error', '1-2-9', 'Valor ausente', null, false),
+    caso(
+      11,
+      'Error',
+      '1-3-4-9',
+      'Sin el espacio tras el código de país',
+      '+593991234567',
+      false,
+    ),
+    caso(
+      12,
+      'Error',
+      '1-3-4-9',
+      'Letras dentro del número',
+      '+593 99123456a',
+      false,
+    ),
+    caso(13, 'Error', '1-3-4-9', 'Texto vacío', '', false),
+  ],
+);
